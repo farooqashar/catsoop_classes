@@ -1,0 +1,11 @@
+# CAT-SOOP runtime data, created by `catsoop start`
+_logs/
+_locks/
+_cached/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
