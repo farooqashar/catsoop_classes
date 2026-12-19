@@ -75,19 +75,16 @@ def cs_course_handle_custom_tags(text):
 # PYTHON SANDBOX
 
 csq_python3 = True
-csq_python_sandbox = "python"
-# something like the following can be used to use a sandboxed python
-# interpreter on the production copy (after following the directions at
-# https://catsoop.mit.edu/website/docs/installing/server_configuration for
-# setting up the sandbox):
-#
-#if 'localhost' in cs_url_root:
-#    # locally, just use the system Python install
-#    csq_python_interpreter = '/usr/bin/python3'
-#else:
-#    # on the server, use the properly sandboxed python
-#    csq_python_interpreter = '/home/ubuntu/py3_sandbox/bin/python3'
-
+# Student code runs inside bubblewrap (bwrap): no network, no access to the
+# course data or the rest of the host filesystem, and only /usr, /lib, /lib64,
+# /bin and /sbin mounted read-only.  The server must have bubblewrap installed
+# (`apt install bubblewrap`); without it, submissions fail instead of running
+# unsandboxed.  Never switch this to the plain "python" sandbox on a server
+# that other people can reach: it runs student code with the server's rights.
+# Older CAT-SOOP releases read csq_python_sandbox and csq_python_interpreter;
+# newer ones read the *_sandbox_type and *_sandbox_interpreter names.
+csq_python_sandbox = csq_python_sandbox_type = "bwrap"
+csq_python_interpreter = csq_python_sandbox_interpreter = "/usr/bin/python3"
 
 # PERMISSIONS
 
