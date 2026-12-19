@@ -83,8 +83,15 @@ csq_python3 = True
 # that other people can reach: it runs student code with the server's rights.
 # Older CAT-SOOP releases read csq_python_sandbox and csq_python_interpreter;
 # newer ones read the *_sandbox_type and *_sandbox_interpreter names.
+# __SANDBOX__/python3 sets CPU, memory, file size and process limits, which
+# bwrap does not, then starts /usr/bin/python3.
+import os
 csq_python_sandbox = csq_python_sandbox_type = "bwrap"
-csq_python_interpreter = csq_python_sandbox_interpreter = "/usr/bin/python3"
+csq_bwrap_extra_ro_binds = [
+    (os.path.join(cs_data_root, "courses", cs_course, "__SANDBOX__", "python3"),
+     "/sandbox/python3"),
+]
+csq_python_interpreter = csq_python_sandbox_interpreter = "/sandbox/python3"
 
 # PERMISSIONS
 

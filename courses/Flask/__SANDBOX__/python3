@@ -1,0 +1,13 @@
+#!/usr/bin/python3 -I
+# Runs inside the bwrap sandbox as the interpreter for student code.  bwrap
+# applies no rlimits of its own, so set CPU, memory, file size and process
+# limits (matching CAT-SOOP's plain "python" sandbox) before starting Python.
+import os
+import sys
+import resource
+
+resource.setrlimit(resource.RLIMIT_CPU, (5, 6))
+resource.setrlimit(resource.RLIMIT_AS, (256 * 1024**2,) * 2)
+resource.setrlimit(resource.RLIMIT_FSIZE, (1024**2,) * 2)
+resource.setrlimit(resource.RLIMIT_NPROC, (0, 0))
+os.execv("/usr/bin/python3", ["/usr/bin/python3"] + sys.argv[1:])
